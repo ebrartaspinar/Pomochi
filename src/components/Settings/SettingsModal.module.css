@@ -1,0 +1,312 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--space-md);
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px var(--color-shadow);
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.title {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--color-text-primary);
+}
+
+.closeButton {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--color-text-muted);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.closeButton:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-secondary);
+}
+
+.content {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sectionTitle {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Timer Settings */
+.timerGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.inputGroup label {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-text-muted);
+}
+
+.inputGroup input {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.4rem;
+  font-weight: bold;
+  padding: var(--space-sm) var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  text-align: center;
+  transition: border-color var(--transition-fast);
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* Theme Settings */
+.themeGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--space-sm);
+}
+
+.themeButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+}
+
+.themeButton:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.themeButton.active {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg-secondary);
+}
+
+.themeEmoji {
+  font-size: 1.8rem;
+}
+
+.themeName {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--color-text-secondary);
+}
+
+/* Wallpaper Settings */
+.wallpaperGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.wallpaperButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+}
+
+.wallpaperButton:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.wallpaperButton.active {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg-secondary);
+}
+
+.wallpaperEmoji {
+  font-size: 1.8rem;
+}
+
+.wallpaperName {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: var(--color-text-secondary);
+}
+
+/* Pet Settings */
+.petGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.petButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  transition: all var(--transition-fast);
+}
+
+.petButton:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.petButton.active {
+  border-color: var(--color-accent);
+  background-color: var(--color-bg-secondary);
+}
+
+.petIcon {
+  font-size: 2rem;
+}
+
+.petName {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--color-text-secondary);
+}
+
+/* Toggle Switch */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  cursor: pointer;
+}
+
+.toggle input {
+  display: none;
+}
+
+.toggleSlider {
+  width: 56px;
+  height: 28px;
+  background-color: var(--color-bg-secondary);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  position: relative;
+  transition: all var(--transition-fast);
+}
+
+.toggleSlider::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: var(--color-text-muted);
+  border-radius: 50%;
+  top: 2px;
+  left: 2px;
+  transition: all var(--transition-fast);
+}
+
+.toggle input:checked + .toggleSlider {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.toggle input:checked + .toggleSlider::after {
+  transform: translateX(28px);
+  background-color: white;
+}
+
+.toggleLabel {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .themeGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .wallpaperGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .petGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .timerGrid {
+    grid-template-columns: 1fr;
+  }
+}

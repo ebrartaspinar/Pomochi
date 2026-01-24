@@ -1,0 +1,97 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs);
+}
+
+.dots {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background-color: var(--color-bg-secondary);
+  border: 3px solid var(--color-border);
+  transition: all var(--transition-fast);
+  image-rendering: pixelated;
+}
+
+.dot.filled {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+  animation: pop 0.3s ease-out;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.6rem;
+  color: var(--color-text-muted);
+}
+
+.label {
+  opacity: 0.8;
+}
+
+.count {
+  color: var(--color-text-secondary);
+  font-weight: bold;
+}
+
+/* Animation for newly filled dot */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .dot {
+    width: 24px;
+    height: 24px;
+    border-width: 2px;
+  }
+
+  .dots {
+    gap: var(--space-xs);
+  }
+
+  .counter {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-height: 600px) {
+  .container {
+    padding: 0.15rem;
+    gap: 0.15rem;
+  }
+
+  .dot {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+  }
+
+  .dots {
+    gap: 0.25rem;
+  }
+
+  .counter {
+    font-size: 1.1rem;
+  }
+}

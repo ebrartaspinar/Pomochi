@@ -1,0 +1,79 @@
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.tab {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.4rem;
+  font-weight: bolder;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  background-color: transparent;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+  flex: 1;
+  text-align: center;
+}
+
+.tab:hover:not(:disabled) {
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-card);
+}
+
+.tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.tab.active {
+  color: var(--color-button-text);
+  font-weight: bold;
+}
+
+.tab.active.pomodoro {
+  background-color: var(--color-pomodoro);
+}
+
+.tab.active.shortBreak {
+  background-color: var(--color-short-break);
+}
+
+.tab.active.longBreak {
+  background-color: var(--color-long-break);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .tabs {
+    padding: var(--space-xs);
+    gap: var(--space-xs);
+  }
+
+  .tab {
+    font-size: 1.2rem;
+    padding: 0.5rem 0.6rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+@media (max-height: 600px) {
+  .tabs {
+    padding: var(--space-xs);
+  }
+
+  .tab {
+    font-size: 1.1rem;
+    padding: 0.4rem 0.5rem;
+  }
+}

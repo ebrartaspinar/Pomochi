@@ -1,0 +1,89 @@
+.controls {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: var(--space-md);
+}
+
+.button {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 0.625rem 1.5rem;
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  border: 2px solid transparent;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--color-shadow);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.primary {
+  background-color: var(--color-pomodoro);
+  color: var(--color-button-text);
+  min-width: 140px;
+}
+
+.primary.pomodoro {
+  background-color: var(--color-pomodoro);
+}
+
+.primary.shortBreak {
+  background-color: var(--color-short-break);
+}
+
+.primary.longBreak {
+  background-color: var(--color-long-break);
+}
+
+.primary:hover {
+  filter: brightness(1.1);
+}
+
+.secondary {
+  background-color: var(--color-bg-card);
+  color: var(--color-text-secondary);
+  border-color: var(--color-border);
+}
+
+.secondary:hover {
+  background-color: var(--color-bg-secondary);
+  border-color: var(--color-text-muted);
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .controls {
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .button {
+    font-size: 1.1rem;
+    padding: var(--space-sm) var(--space-lg);
+    min-width: 120px;
+    letter-spacing: 0.15em;
+  }
+}
+
+@media (max-height: 600px) {
+  .controls {
+    padding: var(--space-xs);
+    gap: var(--space-sm);
+  }
+
+  .button {
+    font-size: 1rem;
+    padding: var(--space-sm) var(--space-md);
+    min-width: 100px;
+  }
+}
