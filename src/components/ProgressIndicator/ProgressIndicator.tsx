@@ -1,13 +1,18 @@
+import { memo, useMemo } from 'react';
 import { useTimerStore } from '../../store/timerStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import styles from './ProgressIndicator.module.css';
 
-export function ProgressIndicator() {
+export const ProgressIndicator = memo(function ProgressIndicator() {
   const completedPomodoros = useTimerStore((state) => state.completedPomodoros);
   const totalPomodoros = useTimerStore((state) => state.totalPomodoros);
   const longBreakInterval = useSettingsStore((state) => state.longBreakInterval);
 
-  const dots = Array.from({ length: longBreakInterval }, (_, i) => i);
+  // Memoize array creation to prevent recreation on every render
+  const dots = useMemo(
+    () => Array.from({ length: longBreakInterval }, (_, i) => i),
+    [longBreakInterval]
+  );
 
   return (
     <div className={styles.container}>
@@ -26,4 +31,4 @@ export function ProgressIndicator() {
       </div>
     </div>
   );
-}
+});

@@ -1,15 +1,21 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { SettingsState, SettingsActions, ThemeType, PetType, WallpaperType } from '../types';
+import type { SettingsState, SettingsActions, ThemeType, PetType, WallpaperType } from '../domain/types';
+import { themeService } from '../application/services';
+import { clampDuration, validateVolume } from '../domain/utils/validation';
+import { DURATION_LIMITS, DEFAULT_DURATIONS } from '../domain/constants/sessions';
+import { DEFAULT_PET } from '../domain/constants/pets';
+import { DEFAULT_WALLPAPER } from '../domain/constants/wallpapers';
+import { DEFAULT_THEME } from '../domain/constants/themes';
 
 const DEFAULT_SETTINGS: SettingsState = {
-  pomodoroDuration: 25,
-  shortBreakDuration: 5,
-  longBreakDuration: 15,
-  longBreakInterval: 4,
-  currentTheme: 'default',
-  selectedPet: 'cat',
-  selectedWallpaper: 'none',
+  pomodoroDuration: DEFAULT_DURATIONS.pomodoro,
+  shortBreakDuration: DEFAULT_DURATIONS.shortBreak,
+  longBreakDuration: DEFAULT_DURATIONS.longBreak,
+  longBreakInterval: DEFAULT_DURATIONS.longBreakInterval,
+  currentTheme: DEFAULT_THEME,
+  selectedPet: DEFAULT_PET,
+  selectedWallpaper: DEFAULT_WALLPAPER,
   soundEnabled: true,
   volume: 0.7,
   autoStart: false,
@@ -21,19 +27,19 @@ export const useSettingsStore = create<SettingsState & SettingsActions>()(
       ...DEFAULT_SETTINGS,
 
       setPomodoroDuration: (duration: number) =>
-        set({ pomodoroDuration: Math.max(1, Math.min(60, duration)) }),
+        set({ pomodoroDuration: clampDuration(duration, DURATION_LIMITS.pomodoro.min, DURATION_LIMITS.pomodoro.max) }),
 
       setShortBreakDuration: (duration: number) =>
-        set({ shortBreakDuration: Math.max(1, Math.min(30, duration)) }),
+        set({ shortBreakDuration: clampDuration(duration, DURATION_LIMITS.shortBreak.min, DURATION_LIMITS.shortBreak.max) }),
 
       setLongBreakDuration: (duration: number) =>
-        set({ longBreakDuration: Math.max(1, Math.min(60, duration)) }),
+        set({ longBreakDuration: clampDuration(duration, DURATION_LIMITS.longBreak.min, DURATION_LIMITS.longBreak.max) }),
 
       setLongBreakInterval: (interval: number) =>
-        set({ longBreakInterval: Math.max(1, Math.min(10, interval)) }),
+        set({ longBreakInterval: clampDuration(interval, DURATION_LIMITS.interval.min, DURATION_LIMITS.interval.max) }),
 
       setTheme: (theme: ThemeType) => {
-        document.documentElement.setAttribute('data-theme', theme === 'default' ? '' : theme);
+        themeService.applyTheme(theme);
         set({ currentTheme: theme });
       },
 
@@ -43,15 +49,15 @@ export const useSettingsStore = create<SettingsState & SettingsActions>()(
 
       setSoundEnabled: (enabled: boolean) => set({ soundEnabled: enabled }),
 
-      setVolume: (volume: number) => set({ volume: Math.max(0, Math.min(1, volume)) }),
+      setVolume: (volume: number) => set({ volume: validateVolume(volume) }),
 
       setAutoStart: (enabled: boolean) => set({ autoStart: enabled }),
     }),
     {
       name: 'poomo-settings',
       onRehydrateStorage: () => (state) => {
-        if (state?.currentTheme && state.currentTheme !== 'default') {
-          document.documentElement.setAttribute('data-theme', state.currentTheme);
+        if (state?.currentTheme) {
+          themeService.applyTheme(state.currentTheme);
         }
       },
     }

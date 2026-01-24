@@ -1,28 +1,20 @@
-import { useEffect, useRef, useCallback } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTimerStore } from '../store/timerStore';
-import { useSettingsStore } from '../store/settingsStore';
+import { useAudio } from './useAudio';
+import { notificationService } from '../application/services';
 
-// Timer end sound - preload for instant playback
-const timerEndAudio = new Audio('/sounds/timer-terminer-342934.mp3');
-timerEndAudio.preload = 'auto';
-timerEndAudio.volume = 0.7;
-timerEndAudio.load();
-
+/**
+ * Custom hook for timer functionality
+ * Manages timer intervals and completion handling
+ */
 export function useTimer() {
   const isRunning = useTimerStore((state) => state.isRunning);
   const timeRemaining = useTimerStore((state) => state.timeRemaining);
   const tick = useTimerStore((state) => state.tick);
   const completeSession = useTimerStore((state) => state.completeSession);
-  const soundEnabled = useSettingsStore((state) => state.soundEnabled);
 
+  const { playTimerEndSound } = useAudio();
   const intervalRef = useRef<number | null>(null);
-
-  const playNotificationSound = useCallback(() => {
-    if (!soundEnabled) return;
-
-    timerEndAudio.currentTime = 0;
-    timerEndAudio.play().catch(() => {});
-  }, [soundEnabled]);
 
   // Handle timer tick
   useEffect(() => {
@@ -47,25 +39,14 @@ export function useTimer() {
   // Handle timer completion
   useEffect(() => {
     if (timeRemaining === 0 && isRunning) {
-      playNotificationSound();
+      playTimerEndSound();
       completeSession();
-
-      // Also try to show browser notification
-      if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('Poomo Timer', {
-          body: 'Time is up! Take a break or start your next session.',
-          icon: '/tomato.svg',
-        });
-      }
+      notificationService.showTimerCompleteNotification();
     }
-  }, [timeRemaining, isRunning, completeSession, playNotificationSound]);
+  }, [timeRemaining, isRunning, completeSession, playTimerEndSound]);
 
   // Request notification permission on mount
   useEffect(() => {
-    if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission();
-    }
+    notificationService.requestPermission();
   }, []);
-
-  return { playNotificationSound };
 }

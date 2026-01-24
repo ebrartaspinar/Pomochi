@@ -1,29 +1,13 @@
-import { useSettingsStore } from '../../store/settingsStore';
-import { useTimerStore } from '../../store/timerStore';
+import { memo } from 'react';
+import { usePet } from '../../hooks/usePet';
 import styles from './Pet.module.css';
 
-const petImages: Record<string, string> = {
-  cat: '/pets/cat.png',
-  dog: '/pets/dog.png',
-  bird: '/pets/bird.png',
-  bunny: '/pets/bunny.png',
-  hamster: '/pets/hamster.png',
-  fox: '/pets/fox.png',
-};
+export const Pet = memo(function Pet() {
+  const { selectedPet, isHappy, imagePath, isVisible } = usePet();
 
-export function Pet() {
-  const selectedPet = useSettingsStore((state) => state.selectedPet);
-  const timeRemaining = useTimerStore((state) => state.timeRemaining);
-  const isRunning = useTimerStore((state) => state.isRunning);
-
-  if (selectedPet === 'none') {
+  if (!isVisible) {
     return null;
   }
-
-  // Pet is happy when timer just completed (timeRemaining is 0 and not running)
-  const isHappy = timeRemaining === 0 && !isRunning;
-
-  const imagePath = petImages[selectedPet];
 
   return (
     <div className={styles.petContainer}>
@@ -32,7 +16,7 @@ export function Pet() {
         aria-label={`${selectedPet} pet`}
       >
         <img
-          src={imagePath}
+          src={imagePath!}
           alt={`${selectedPet} pet`}
           className={styles.petImage}
         />
@@ -40,4 +24,4 @@ export function Pet() {
       <div className={styles.shadow} />
     </div>
   );
-}
+});
