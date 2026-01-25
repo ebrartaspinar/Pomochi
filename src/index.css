@@ -1,6 +1,8 @@
 /* ============================================
    FONTS - Cozy Pixel Style
    ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
 @font-face {
   font-family: 'Monogram';
   src: url('/fonts/monogram.ttf') format('truetype');
@@ -8,8 +10,6 @@
   font-style: normal;
   font-display: swap;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 /* ============================================
    CSS CUSTOM PROPERTIES (Theme Variables)
@@ -216,6 +216,26 @@
   --color-border: #FBD38D;
   --color-accent: #ED8936;
   --color-shadow: rgba(123, 52, 30, 0.1);
+}
+
+/* Gothic - Dark and mysterious with deep purples */
+[data-theme="gothic"] {
+  --color-bg-primary: #2D283E;
+  --color-bg-secondary: #4C495D;
+  --color-bg-card: #1E1A2A;
+  --color-text-primary: #E8E8E8;
+  --color-text-secondary: #D1A7FF;
+  --color-text-muted: #8A85A0;
+  --color-pomodoro: #D1A7FF;
+  --color-pomodoro-light: #3D3850;
+  --color-short-break: #9B7ED9;
+  --color-short-break-light: #352F48;
+  --color-long-break: #7B68C4;
+  --color-long-break-light: #2F2A40;
+  --color-border: #4C495D;
+  --color-accent: #D1A7FF;
+  --color-shadow: rgba(0, 0, 0, 0.6);
+  --color-button-text: #2D283E;
 }
 
 /* ============================================

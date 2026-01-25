@@ -24,36 +24,36 @@
   right: 0;
   bottom: 0;
   background: var(--color-bg-primary);
-  opacity: 0.7;
+  opacity: 0.4;
   z-index: 1;
 }
 
 /* Specific wallpaper adjustments */
 .forest .overlay {
-  opacity: 0.75;
+  opacity: 0.45;
 }
 
 .mountains .overlay {
-  opacity: 0.7;
+  opacity: 0.4;
 }
 
 .beach .overlay {
-  opacity: 0.7;
+  opacity: 0.4;
 }
 
 .space .overlay {
-  opacity: 0.6;
+  opacity: 0.35;
   background: var(--color-bg-primary);
 }
 
 .cozyRoom .overlay {
-  opacity: 0.65;
+  opacity: 0.4;
 }
 
 .garden .overlay {
-  opacity: 0.75;
+  opacity: 0.45;
 }
 
 .rain .overlay {
-  opacity: 0.7;
+  opacity: 0.4;
 }

@@ -2,10 +2,10 @@
 export type SessionType = 'pomodoro' | 'shortBreak' | 'longBreak';
 
 // Pet Types
-export type PetType = 'cat' | 'dog' | 'bird' | 'bunny' | 'hamster' | 'fox' | 'none';
+export type PetType = 'cat' | 'dog' | 'bird' | 'bunny' | 'hamster' | 'fox' | 'blackCat' | 'none';
 
 // Theme Types
-export type ThemeType = 'default' | 'sunset' | 'forest' | 'ocean' | 'night' | 'sakura' | 'lavender' | 'mint' | 'peach';
+export type ThemeType = 'default' | 'sunset' | 'forest' | 'ocean' | 'night' | 'sakura' | 'lavender' | 'mint' | 'peach' | 'gothic';
 
 // Wallpaper Types
 export type WallpaperType = 'none' | 'forest' | 'mountains' | 'beach' | 'space' | 'cozyRoom' | 'garden' | 'rain';
@@ -81,3 +81,6 @@ export interface SessionConfig {
   type: SessionType;
   label: string;
 }
+
+// Task Types
+export type { Task, TasksState, TasksActions } from './task';

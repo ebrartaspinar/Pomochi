@@ -8,6 +8,7 @@ export const PET_IMAGE_PATHS: Record<Exclude<PetType, 'none'>, string> = {
   bunny: '/pets/bunny.png',
   hamster: '/pets/hamster.png',
   fox: '/pets/fox.png',
+  blackCat: '/pets/blackCat.png',
 };
 
 // Pet configurations
@@ -19,6 +20,7 @@ export const PETS: PetConfig[] = [
   { id: 'bunny', name: 'Bunny', emoji: '🐰' },
   { id: 'hamster', name: 'Hamster', emoji: '🐹' },
   { id: 'fox', name: 'Fox', emoji: '🦊' },
+  { id: 'blackCat', name: 'Black Cat', emoji: '🐈‍⬛' },
 ];
 
 // Default pet

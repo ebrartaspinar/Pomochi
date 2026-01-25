@@ -11,6 +11,7 @@ export const THEMES: ThemeConfig[] = [
   { id: 'lavender', name: 'Lavender', emoji: '💜' },
   { id: 'mint', name: 'Mint', emoji: '🍃' },
   { id: 'peach', name: 'Peach', emoji: '🍑' },
+  { id: 'gothic', name: 'Gothic', emoji: '🦇' },
 ];
 
 // Default theme

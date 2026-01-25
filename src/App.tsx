@@ -5,6 +5,7 @@ import { ProgressIndicator } from './components/ProgressIndicator';
 import { Pet } from './components/Pet';
 import { SettingsModal } from './components/Settings';
 import { Wallpaper } from './components/Wallpaper';
+import { Tasks } from './components/Tasks';
 import { useTimer, useAudio } from './hooks';
 import { useTimerStore } from './store/timerStore';
 import styles from './App.module.css';
@@ -33,6 +34,9 @@ function App() {
           <span className={styles.logoM}>m</span>
           <span className={styles.logoO3}>o</span>
         </h1>
+        <div className={styles.headerCenter}>
+          <Pet />
+        </div>
         <button
           className={styles.settingsButton}
           onClick={() => {
@@ -52,8 +56,7 @@ function App() {
           <TimerControls onButtonClick={handleButtonClick} />
           <ProgressIndicator />
         </div>
-
-        <Pet />
+        <Tasks />
       </main>
 
       <footer className={styles.footer}>

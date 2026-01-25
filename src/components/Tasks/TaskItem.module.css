@@ -1,0 +1,131 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.item:hover {
+  background-color: var(--color-bg-primary);
+}
+
+.item.completed {
+  opacity: 0.6;
+}
+
+.item.completed .title {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.checkboxLabel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-card);
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox:checked + .checkmark {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.checkbox:checked + .checkmark::after {
+  content: '✓';
+  color: var(--color-button-text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.checkbox:focus + .checkmark {
+  box-shadow: 0 0 0 2px rgba(221, 160, 89, 0.3);
+}
+
+.title {
+  flex: 1;
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.2rem;
+  color: var(--color-text-primary);
+  letter-spacing: 0.03em;
+  word-break: break-word;
+  transition: all var(--transition-fast);
+}
+
+.removeButton {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.8rem;
+  font-weight: bold;
+  line-height: 1;
+  color: var(--color-pomodoro);
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-pomodoro);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px var(--color-shadow);
+  text-shadow: 1px 1px 0 var(--color-shadow);
+  padding: 0;
+  padding-bottom: 2px;
+}
+
+.removeButton:hover {
+  background-color: var(--color-pomodoro);
+  color: var(--color-button-text);
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px var(--color-shadow);
+}
+
+.removeButton:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .item {
+    padding: var(--space-xs) var(--space-sm);
+    gap: var(--space-xs);
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+
+  .removeButton {
+    width: 28px;
+    height: 28px;
+    font-size: 1.5rem;
+  }
+}
