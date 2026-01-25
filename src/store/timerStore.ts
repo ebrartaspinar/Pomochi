@@ -14,10 +14,23 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
   sessionType: 'pomodoro',
   completedPomodoros: 0,
   totalPomodoros: 0,
+  endTime: null,
 
-  start: () => set({ isRunning: true }),
+  start: () => {
+    const { timeRemaining } = get();
+    const endTime = Date.now() + timeRemaining * 1000;
+    set({ isRunning: true, endTime });
+  },
 
-  pause: () => set({ isRunning: false }),
+  pause: () => {
+    const { endTime } = get();
+    if (endTime) {
+      const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      set({ isRunning: false, endTime: null, timeRemaining: remaining });
+    } else {
+      set({ isRunning: false });
+    }
+  },
 
   reset: () => {
     const { sessionType } = get();
@@ -27,13 +40,15 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
     set({
       timeRemaining: duration,
       isRunning: false,
+      endTime: null,
     });
   },
 
   tick: () => {
-    const { timeRemaining, isRunning } = get();
-    if (isRunning && timeRemaining > 0) {
-      set({ timeRemaining: timeRemaining - 1 });
+    const { endTime, isRunning } = get();
+    if (isRunning && endTime) {
+      const remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      set({ timeRemaining: remaining });
     }
   },
 
@@ -45,6 +60,7 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
       sessionType: type,
       timeRemaining: duration,
       isRunning: false,
+      endTime: null,
     });
   },
 
@@ -60,12 +76,16 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
 
     const newDuration = timerService.getDurationForSession(result.nextSession, settings);
 
+    // Calculate endTime if autoStart is enabled
+    const newEndTime = settings.autoStart ? Date.now() + newDuration * 1000 : null;
+
     set({
       completedPomodoros: result.newCompletedPomodoros,
       totalPomodoros: result.shouldIncrementTotal ? totalPomodoros + 1 : totalPomodoros,
       sessionType: result.nextSession,
       timeRemaining: newDuration,
       isRunning: settings.autoStart,
+      endTime: newEndTime,
     });
   },
 
@@ -94,6 +114,6 @@ useSettingsStore.subscribe((state, prevState) => {
 
   if (durationChanged) {
     const newDuration = timerService.getDurationForSession(sessionType, state);
-    useTimerStore.setState({ timeRemaining: newDuration });
+    useTimerStore.setState({ timeRemaining: newDuration, endTime: null });
   }
 });

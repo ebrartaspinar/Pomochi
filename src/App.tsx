@@ -6,7 +6,7 @@ import { Pet } from './components/Pet';
 import { SettingsModal } from './components/Settings';
 import { Wallpaper } from './components/Wallpaper';
 import { Tasks } from './components/Tasks';
-import { useTimer, useAudio } from './hooks';
+import { useTimer, useAudio, useDocumentTitle } from './hooks';
 import { useTimerStore } from './store/timerStore';
 import styles from './App.module.css';
 
@@ -17,6 +17,9 @@ function App() {
 
   // Initialize timer hook (handles intervals and notifications)
   useTimer();
+
+  // Update document title with timer
+  useDocumentTitle();
 
   const handleButtonClick = () => {
     playClickSound();

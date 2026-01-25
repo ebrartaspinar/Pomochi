@@ -36,6 +36,20 @@ export function useTimer() {
     };
   }, [isRunning, tick]);
 
+  // Sync timer when tab becomes visible (handles browser throttling)
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && isRunning) {
+        tick(); // Immediately update time when tab becomes visible
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [isRunning, tick]);
+
   // Handle timer completion
   useEffect(() => {
     if (timeRemaining === 0 && isRunning) {

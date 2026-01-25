@@ -11,6 +11,7 @@ export function TimerControls({ onButtonClick }: TimerControlsProps) {
   const start = useTimerStore((state) => state.start);
   const pause = useTimerStore((state) => state.pause);
   const reset = useTimerStore((state) => state.reset);
+  const completeSession = useTimerStore((state) => state.completeSession);
 
   const handleStart = () => {
     onButtonClick?.();
@@ -24,6 +25,11 @@ export function TimerControls({ onButtonClick }: TimerControlsProps) {
   const handleReset = () => {
     onButtonClick?.();
     reset();
+  };
+
+  const handleSkip = () => {
+    onButtonClick?.();
+    completeSession();
   };
 
   return (
@@ -41,6 +47,13 @@ export function TimerControls({ onButtonClick }: TimerControlsProps) {
         aria-label="Reset timer"
       >
         RESET
+      </button>
+      <button
+        className={styles.skip}
+        onClick={handleSkip}
+        aria-label="Skip to next session"
+      >
+        ⏭
       </button>
     </div>
   );

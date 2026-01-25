@@ -17,6 +17,7 @@ export interface TimerState {
   sessionType: SessionType;
   completedPomodoros: number;
   totalPomodoros: number;
+  endTime: number | null; // Wall-clock timestamp when timer should end (ms)
 }
 
 // Timer Actions Interface
