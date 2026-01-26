@@ -44,3 +44,8 @@
     font-size: 1.4rem;
   }
 }
+
+/* Transparency mode */
+:global([data-transparency="true"]) .card {
+  background-color: rgba(var(--color-bg-card-rgb), 0.7);
+}

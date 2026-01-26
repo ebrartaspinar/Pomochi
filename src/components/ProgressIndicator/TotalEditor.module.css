@@ -1,0 +1,166 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.island {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: 0 8px 32px var(--color-shadow);
+  animation: scaleIn 0.2s ease-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 220px;
+}
+
+.title {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: var(--color-text-secondary);
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+}
+
+.controlButton {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.controlButton:hover:not(:disabled) {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-button-text);
+  transform: scale(1.05);
+}
+
+.controlButton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.controlButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.countDisplay {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--color-text-primary);
+  min-width: 80px;
+  text-align: center;
+}
+
+.buttonRow {
+  display: flex;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.actionButton {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  flex: 1;
+  min-width: 80px;
+}
+
+.actionButton:hover:not(:disabled) {
+  background-color: var(--color-pomodoro);
+  border-color: var(--color-pomodoro);
+  color: var(--color-button-text);
+}
+
+.actionButton:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.actionButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.okButton:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .island {
+    padding: var(--space-md);
+  }
+
+  .controlButton {
+    width: 40px;
+    height: 40px;
+    font-size: 1.6rem;
+  }
+
+  .countDisplay {
+    font-size: 2.4rem;
+    min-width: 60px;
+  }
+
+  .actionButton {
+    font-size: 1rem;
+    padding: var(--space-xs) var(--space-md);
+  }
+}

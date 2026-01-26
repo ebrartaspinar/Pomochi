@@ -19,6 +19,8 @@ const DEFAULT_SETTINGS: SettingsState = {
   soundEnabled: true,
   volume: 0.7,
   autoStart: false,
+  transparencyEnabled: false,
+  animationsEnabled: true,
 };
 
 export const useSettingsStore = create<SettingsState & SettingsActions>()(
@@ -52,6 +54,10 @@ export const useSettingsStore = create<SettingsState & SettingsActions>()(
       setVolume: (volume: number) => set({ volume: validateVolume(volume) }),
 
       setAutoStart: (enabled: boolean) => set({ autoStart: enabled }),
+
+      setTransparencyEnabled: (enabled: boolean) => set({ transparencyEnabled: enabled }),
+
+      setAnimationsEnabled: (enabled: boolean) => set({ animationsEnabled: enabled }),
     }),
     {
       name: 'poomo-settings',

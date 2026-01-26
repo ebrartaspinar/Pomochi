@@ -21,6 +21,7 @@
   --color-bg-primary: #FFF8F0;
   --color-bg-secondary: #F5E6D3;
   --color-bg-card: #FFFDF9;
+  --color-bg-card-rgb: 255, 253, 249;
 
   /* Text colors */
   --color-text-primary: #5C4033;
@@ -70,6 +71,7 @@
   --color-bg-primary: #FDF6E3;
   --color-bg-secondary: #F5E1C0;
   --color-bg-card: #FFFBF0;
+  --color-bg-card-rgb: 255, 251, 240;
   --color-text-primary: #744210;
   --color-text-secondary: #975A16;
   --color-text-muted: #B7791F;
@@ -89,6 +91,7 @@
   --color-bg-primary: #F0F5EB;
   --color-bg-secondary: #D4E4C8;
   --color-bg-card: #F8FAF5;
+  --color-bg-card-rgb: 248, 250, 245;
   --color-text-primary: #22543D;
   --color-text-secondary: #276749;
   --color-text-muted: #48BB78;
@@ -108,6 +111,7 @@
   --color-bg-primary: #EBF8FF;
   --color-bg-secondary: #BEE3F8;
   --color-bg-card: #F5FBFF;
+  --color-bg-card-rgb: 245, 251, 255;
   --color-text-primary: #1A365D;
   --color-text-secondary: #2C5282;
   --color-text-muted: #4299E1;
@@ -127,6 +131,7 @@
   --color-bg-primary: #0F0E17;
   --color-bg-secondary: #1A1825;
   --color-bg-card: #232136;
+  --color-bg-card-rgb: 35, 33, 54;
   --color-text-primary: #E0DEF4;
   --color-text-secondary: #A9A6C5;
   --color-text-muted: #6E6A86;
@@ -147,6 +152,7 @@
   --color-bg-primary: #FFF5F7;
   --color-bg-secondary: #FED7E2;
   --color-bg-card: #FFFAFB;
+  --color-bg-card-rgb: 255, 250, 251;
   --color-text-primary: #702459;
   --color-text-secondary: #97266D;
   --color-text-muted: #D53F8C;
@@ -166,6 +172,7 @@
   --color-bg-primary: #FAF5FF;
   --color-bg-secondary: #E9D8FD;
   --color-bg-card: #FDFBFF;
+  --color-bg-card-rgb: 253, 251, 255;
   --color-text-primary: #44337A;
   --color-text-secondary: #553C9A;
   --color-text-muted: #805AD5;
@@ -185,6 +192,7 @@
   --color-bg-primary: #F0FFF4;
   --color-bg-secondary: #C6F6D5;
   --color-bg-card: #F7FFF9;
+  --color-bg-card-rgb: 247, 255, 249;
   --color-text-primary: #1C4532;
   --color-text-secondary: #22543D;
   --color-text-muted: #38A169;
@@ -204,6 +212,7 @@
   --color-bg-primary: #FFFAF0;
   --color-bg-secondary: #FEEBC8;
   --color-bg-card: #FFFDF8;
+  --color-bg-card-rgb: 255, 253, 248;
   --color-text-primary: #7B341E;
   --color-text-secondary: #9C4221;
   --color-text-muted: #C05621;
@@ -223,6 +232,7 @@
   --color-bg-primary: #2D283E;
   --color-bg-secondary: #4C495D;
   --color-bg-card: #1E1A2A;
+  --color-bg-card-rgb: 30, 26, 42;
   --color-text-primary: #E8E8E8;
   --color-text-secondary: #D1A7FF;
   --color-text-muted: #8A85A0;

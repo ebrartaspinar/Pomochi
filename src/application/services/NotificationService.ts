@@ -59,9 +59,9 @@ class NotificationServiceImpl {
    */
   showTimerCompleteNotification(): void {
     this.showNotification(
-      'Poomo Timer',
+      'Pomochi Timer',
       'Time is up! Take a break or start your next session.',
-      '/tomato.svg'
+      '/tomato.png'
     );
   }
 }

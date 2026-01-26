@@ -14,11 +14,11 @@ export function useDocumentTitle() {
         : sessionType === 'shortBreak' ? 'Break' : 'Long Break';
       document.title = `${minutes}:${seconds} - ${sessionLabel}`;
     } else {
-      document.title = 'Poomo';
+      document.title = 'Pomochi';
     }
 
     return () => {
-      document.title = 'Poomo';
+      document.title = 'Pomochi';
     };
   }, [timeRemaining, isRunning, sessionType]);
 }

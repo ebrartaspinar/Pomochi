@@ -38,6 +38,20 @@
   justify-content: center;
 }
 
+/* Logo Container */
+.logoContainer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logoImage {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  animation: bounce 2s ease-in-out infinite;
+}
+
 /* Colorful Logo */
 .logo {
   font-family: 'Monogram', 'VT323', monospace;
@@ -57,19 +71,29 @@
   animation: bounce 2s ease-in-out infinite 0.1s;
 }
 
-.logoO2 {
+.logoM {
   color: #89CFF0;
   animation: bounce 2s ease-in-out infinite 0.2s;
 }
 
-.logoM {
+.logoO2 {
   color: #DDA059;
   animation: bounce 2s ease-in-out infinite 0.3s;
 }
 
-.logoO3 {
+.logoC {
   color: #C3B1E1;
   animation: bounce 2s ease-in-out infinite 0.4s;
+}
+
+.logoH {
+  color: #FFB5BA;
+  animation: bounce 2s ease-in-out infinite 0.5s;
+}
+
+.logoI {
+  color: #A8D5BA;
+  animation: bounce 2s ease-in-out infinite 0.6s;
 }
 
 /* Brightness adjustment for dark themes */
@@ -232,4 +256,21 @@
     padding: 0.25rem;
     font-size: 1.1rem;
   }
+}
+
+/* Transparency mode */
+:global([data-transparency="true"]) .timerCard {
+  background-color: rgba(var(--color-bg-card-rgb), 0.7);
+}
+
+/* Animations disabled mode */
+:global([data-animations="false"]) .logoImage,
+:global([data-animations="false"]) .logoP,
+:global([data-animations="false"]) .logoO,
+:global([data-animations="false"]) .logoM,
+:global([data-animations="false"]) .logoO2,
+:global([data-animations="false"]) .logoC,
+:global([data-animations="false"]) .logoH,
+:global([data-animations="false"]) .logoI {
+  animation: none;
 }

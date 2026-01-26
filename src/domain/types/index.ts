@@ -17,6 +17,7 @@ export interface TimerState {
   sessionType: SessionType;
   completedPomodoros: number;
   totalPomodoros: number;
+  goalCelebrated: boolean; // True when long break cycle completed, triggers celebration
   endTime: number | null; // Wall-clock timestamp when timer should end (ms)
 }
 
@@ -29,6 +30,9 @@ export interface TimerActions {
   setSessionType: (type: SessionType) => void;
   completeSession: () => void;
   setTimeRemaining: (time: number) => void;
+  setTotalPomodoros: (count: number) => void;
+  markGoalCelebrated: () => void;
+  dismissCelebration: () => void;
 }
 
 // Settings State Interface
@@ -43,6 +47,8 @@ export interface SettingsState {
   soundEnabled: boolean;
   volume: number;
   autoStart: boolean;
+  transparencyEnabled: boolean;
+  animationsEnabled: boolean;
 }
 
 // Settings Actions Interface
@@ -57,6 +63,8 @@ export interface SettingsActions {
   setSoundEnabled: (enabled: boolean) => void;
   setVolume: (volume: number) => void;
   setAutoStart: (enabled: boolean) => void;
+  setTransparencyEnabled: (enabled: boolean) => void;
+  setAnimationsEnabled: (enabled: boolean) => void;
 }
 
 // Config Interfaces

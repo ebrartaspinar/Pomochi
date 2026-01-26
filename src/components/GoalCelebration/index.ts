@@ -1,0 +1,1 @@
+export { GoalCelebration } from './GoalCelebration';

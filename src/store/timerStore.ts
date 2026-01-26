@@ -14,6 +14,7 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
   sessionType: 'pomodoro',
   completedPomodoros: 0,
   totalPomodoros: 0,
+  goalCelebrated: false,
   endTime: null,
 
   start: () => {
@@ -79,6 +80,9 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
     // Calculate endTime if autoStart is enabled
     const newEndTime = settings.autoStart ? Date.now() + newDuration * 1000 : null;
 
+    // Check if long break cycle completed (triggers celebration)
+    const isLongBreakTriggered = sessionType === 'pomodoro' && result.nextSession === 'longBreak';
+
     set({
       completedPomodoros: result.newCompletedPomodoros,
       totalPomodoros: result.shouldIncrementTotal ? totalPomodoros + 1 : totalPomodoros,
@@ -86,10 +90,17 @@ export const useTimerStore = create<TimerState & TimerActions>((set, get) => ({
       timeRemaining: newDuration,
       isRunning: settings.autoStart,
       endTime: newEndTime,
+      goalCelebrated: isLongBreakTriggered ? true : get().goalCelebrated,
     });
   },
 
   setTimeRemaining: (time: number) => set({ timeRemaining: time }),
+
+  setTotalPomodoros: (count: number) => set({ totalPomodoros: Math.max(0, count) }),
+
+  markGoalCelebrated: () => set({ goalCelebrated: true }),
+
+  dismissCelebration: () => set({ goalCelebrated: false }),
 }));
 
 // Subscribe to settings changes and update timer when not running

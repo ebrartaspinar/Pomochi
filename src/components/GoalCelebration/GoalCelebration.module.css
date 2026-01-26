@@ -1,0 +1,120 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.island {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: 0 8px 32px var(--color-shadow);
+  animation: scaleIn 0.3s ease-out;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.petImage {
+  width: 80px;
+  height: 80px;
+  image-rendering: pixelated;
+  animation: bounce 0.5s ease-in-out infinite alternate;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.title {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  margin: 0;
+  letter-spacing: 0.1em;
+}
+
+.closeButton {
+  font-family: 'Monogram', 'VT323', monospace;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-border);
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.closeButton:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-button-text);
+}
+
+.closeButton:active {
+  transform: scale(0.95);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8px);
+  }
+}
+
+@media (max-width: 480px) {
+  .island {
+    padding: var(--space-lg);
+    flex-direction: column;
+  }
+
+  .petImage {
+    width: 64px;
+    height: 64px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .closeButton {
+    font-size: 1rem;
+    padding: var(--space-xs) var(--space-md);
+  }
+}

@@ -5,6 +5,8 @@ import { WallpaperSettings } from './sections/WallpaperSettings';
 import { PetSettings } from './sections/PetSettings';
 import { SoundSettings } from './sections/SoundSettings';
 import { AutoStartSettings } from './sections/AutoStartSettings';
+import { TransparencySettings } from './sections/TransparencySettings';
+import { AnimationSettings } from './sections/AnimationSettings';
 import styles from './SettingsModal.module.css';
 
 interface SettingsModalProps {
@@ -56,6 +58,8 @@ export function SettingsModal({ isOpen, onClose }: SettingsModalProps) {
           <ThemeSettings />
           <WallpaperSettings />
           <PetSettings />
+          <TransparencySettings />
+          <AnimationSettings />
           <SoundSettings />
           <AutoStartSettings />
         </div>

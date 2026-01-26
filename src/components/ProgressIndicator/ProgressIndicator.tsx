@@ -1,11 +1,14 @@
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { useTimerStore } from '../../store/timerStore';
 import { useSettingsStore } from '../../store/settingsStore';
+import { TotalEditor } from './TotalEditor';
 import styles from './ProgressIndicator.module.css';
 
 export const ProgressIndicator = memo(function ProgressIndicator() {
+  const [isEditorOpen, setIsEditorOpen] = useState(false);
   const completedPomodoros = useTimerStore((state) => state.completedPomodoros);
   const totalPomodoros = useTimerStore((state) => state.totalPomodoros);
+  const setTotalPomodoros = useTimerStore((state) => state.setTotalPomodoros);
   const longBreakInterval = useSettingsStore((state) => state.longBreakInterval);
 
   // Memoize array creation to prevent recreation on every render
@@ -25,10 +28,25 @@ export const ProgressIndicator = memo(function ProgressIndicator() {
           />
         ))}
       </div>
-      <div className={styles.counter}>
+      <div
+        className={styles.counter}
+        onClick={() => setIsEditorOpen(true)}
+        role="button"
+        tabIndex={0}
+        onKeyDown={(e) => e.key === 'Enter' && setIsEditorOpen(true)}
+        aria-label="Click to edit total pomodoros"
+      >
         <span className={styles.label}>Total:</span>
         <span className={styles.count}>{totalPomodoros}</span>
       </div>
+
+      {isEditorOpen && (
+        <TotalEditor
+          currentTotal={totalPomodoros}
+          onUpdateTotal={setTotalPomodoros}
+          onClose={() => setIsEditorOpen(false)}
+        />
+      )}
     </div>
   );
 });

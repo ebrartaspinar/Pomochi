@@ -105,6 +105,13 @@
   }
 }
 
+/* Animations disabled mode */
+:global([data-animations="false"]) .idle,
+:global([data-animations="false"]) .happy,
+:global([data-animations="false"]) .shadow {
+  animation: none;
+}
+
 @media (max-width: 768px) {
   .pet {
     width: clamp(61px, 12.1vh, 94px);
