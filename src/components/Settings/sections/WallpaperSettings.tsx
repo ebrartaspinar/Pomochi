@@ -2,6 +2,7 @@ import { memo } from 'react';
 import { useSettingsStore } from '../../../store/settingsStore';
 import { WALLPAPERS } from '../../../domain/constants/wallpapers';
 import type { WallpaperType } from '../../../domain/types';
+import { SelectionGrid } from '../../common/SelectionGrid/SelectionGrid';
 import styles from '../SettingsModal.module.css';
 
 export const WallpaperSettings = memo(function WallpaperSettings() {
@@ -9,20 +10,17 @@ export const WallpaperSettings = memo(function WallpaperSettings() {
   const setWallpaper = useSettingsStore((state) => state.setWallpaper);
 
   return (
-    <section className={styles.section}>
-      <h3 className={styles.sectionTitle}>Wallpaper</h3>
-      <div className={styles.wallpaperGrid}>
-        {WALLPAPERS.map((wallpaper) => (
-          <button
-            key={wallpaper.id}
-            className={`${styles.wallpaperButton} ${selectedWallpaper === wallpaper.id ? styles.active : ''}`}
-            onClick={() => setWallpaper(wallpaper.id as WallpaperType)}
-          >
-            <span className={styles.wallpaperEmoji}>{wallpaper.emoji}</span>
-            <span className={styles.wallpaperName}>{wallpaper.name}</span>
-          </button>
-        ))}
-      </div>
-    </section>
+    <SelectionGrid
+      items={WALLPAPERS}
+      selectedId={selectedWallpaper}
+      onSelect={(id) => setWallpaper(id as WallpaperType)}
+      sectionTitle="Wallpaper"
+      classNames={{
+        grid: styles.wallpaperGrid,
+        button: styles.wallpaperButton,
+        emoji: styles.wallpaperEmoji,
+        name: styles.wallpaperName,
+      }}
+    />
   );
 });

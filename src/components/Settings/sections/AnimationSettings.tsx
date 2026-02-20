@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useSettingsStore } from '../../../store/settingsStore';
 import { useAudio } from '../../../hooks/useAudio';
-import styles from '../SettingsModal.module.css';
+import { ToggleSetting } from '../../common/ToggleSetting/ToggleSetting';
 
 export const AnimationSettings = memo(function AnimationSettings() {
   const animationsEnabled = useSettingsStore((state) => state.animationsEnabled);
@@ -9,27 +9,20 @@ export const AnimationSettings = memo(function AnimationSettings() {
   const soundEnabled = useSettingsStore((state) => state.soundEnabled);
   const { playClickSound } = useAudio();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setAnimationsEnabled(e.target.checked);
+  const handleChange = (newValue: boolean) => {
+    setAnimationsEnabled(newValue);
     if (soundEnabled) {
       playClickSound();
     }
   };
 
   return (
-    <section className={styles.section}>
-      <h3 className={styles.sectionTitle}>Animations</h3>
-      <label className={styles.toggle}>
-        <input
-          type="checkbox"
-          checked={animationsEnabled}
-          onChange={handleChange}
-        />
-        <span className={styles.toggleSlider}></span>
-        <span className={styles.toggleLabel}>
-          {animationsEnabled ? 'Animations On' : 'Animations Off'}
-        </span>
-      </label>
-    </section>
+    <ToggleSetting
+      title="Animations"
+      checked={animationsEnabled}
+      onChange={handleChange}
+      onLabel="Animations On"
+      offLabel="Animations Off"
+    />
   );
 });

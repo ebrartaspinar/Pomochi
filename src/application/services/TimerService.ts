@@ -3,7 +3,8 @@ import { SESSION_DURATION_KEYS } from '../../domain/constants/sessions';
 import { minutesToSeconds } from '../../domain/utils/time';
 
 /**
- * Result of calculating next session
+ * Result of calculating the next session transition.
+ * Contains the next session type, updated pomodoro count, and whether to increment the total.
  */
 export interface NextSessionResult {
   nextSession: SessionType;
@@ -17,8 +18,10 @@ export interface NextSessionResult {
  */
 class TimerServiceImpl {
   /**
-   * Get duration in seconds for a given session type
-   * Replaces duplicated switch statements in timerStore
+   * Get duration in seconds for a given session type.
+   * @param sessionType - The type of timer session ('pomodoro' | 'shortBreak' | 'longBreak').
+   * @param settings - The current application settings containing duration values in minutes.
+   * @returns Duration in seconds.
    */
   getDurationForSession(sessionType: SessionType, settings: SettingsState): number {
     const key = SESSION_DURATION_KEYS[sessionType];
@@ -27,7 +30,12 @@ class TimerServiceImpl {
   }
 
   /**
-   * Calculate the next session after current one completes
+   * Calculate the next session after the current one completes.
+   * Implements the pomodoro cycle: work -> short break -> ... -> long break -> work.
+   * @param currentSession - The session type that just completed.
+   * @param completedPomodoros - Number of pomodoros completed in the current cycle.
+   * @param longBreakInterval - Number of pomodoros before triggering a long break.
+   * @returns Object containing the next session type, updated count, and whether to increment total.
    */
   calculateNextSession(
     currentSession: SessionType,
@@ -54,7 +62,10 @@ class TimerServiceImpl {
   }
 
   /**
-   * Get initial time for timer based on current session type
+   * Get initial time for timer based on current session type.
+   * @param sessionType - The session type to get the initial time for.
+   * @param settings - The current application settings.
+   * @returns Duration in seconds.
    */
   getInitialTime(sessionType: SessionType, settings: SettingsState): number {
     return this.getDurationForSession(sessionType, settings);

@@ -1,14 +1,3 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  animation: fadeIn 0.2s ease-out;
-}
-
 .island {
   background-color: var(--color-bg-card);
   border-radius: var(--radius-lg);
@@ -121,15 +110,6 @@
 .okButton:hover {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 @keyframes scaleIn {

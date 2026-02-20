@@ -1,6 +1,7 @@
 /**
- * AudioService - Centralized audio management
- * Consolidates audio logic from App.tsx, SettingsModal.tsx, and useTimer.ts
+ * AudioService - Centralized audio management.
+ * Singleton with lazy initialization for sound preloading.
+ * Consolidates audio logic from App.tsx, SettingsModal.tsx, and useTimer.ts.
  */
 class AudioServiceImpl {
   private clickAudio: HTMLAudioElement;
@@ -14,7 +15,8 @@ class AudioServiceImpl {
   }
 
   /**
-   * Initialize and preload all sounds
+   * Initialize and preload all audio assets.
+   * Safe to call multiple times — subsequent calls are no-ops.
    */
   initialize(): void {
     if (this.initialized) return;
@@ -27,21 +29,25 @@ class AudioServiceImpl {
   }
 
   /**
-   * Set the volume for all sounds
+   * Set the volume for all subsequent sound playback.
+   * @param volume - Value between 0 (silent) and 1 (full volume). Clamped automatically.
    */
   setVolume(volume: number): void {
     this.volume = Math.max(0, Math.min(1, volume));
   }
 
   /**
-   * Get the current volume
+   * Get the current volume level.
+   * @returns The current volume between 0 and 1.
    */
   getVolume(): number {
     return this.volume;
   }
 
   /**
-   * Play click sound for button interactions
+   * Play a short click sound for UI interactions (button presses, toggles).
+   * Creates a cloned audio node to allow overlapping plays.
+   * Silently catches playback errors (e.g., autoplay policy).
    */
   playClickSound(): void {
     if (!this.initialized) {
@@ -54,7 +60,9 @@ class AudioServiceImpl {
   }
 
   /**
-   * Play timer end sound when session completes
+   * Play the timer completion sound when a session ends.
+   * Resets playback position before playing to handle rapid replays.
+   * Silently catches playback errors (e.g., autoplay policy).
    */
   playTimerEndSound(): void {
     if (!this.initialized) {

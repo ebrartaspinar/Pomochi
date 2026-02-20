@@ -1,15 +1,14 @@
 import { memo } from 'react';
 import { useSettingsStore } from '../../../store/settingsStore';
 import { useAudio } from '../../../hooks/useAudio';
-import styles from '../SettingsModal.module.css';
+import { ToggleSetting } from '../../common/ToggleSetting/ToggleSetting';
 
 export const SoundSettings = memo(function SoundSettings() {
   const soundEnabled = useSettingsStore((state) => state.soundEnabled);
   const setSoundEnabled = useSettingsStore((state) => state.setSoundEnabled);
   const { playClickSound } = useAudio();
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newValue = e.target.checked;
+  const handleChange = (newValue: boolean) => {
     setSoundEnabled(newValue);
     if (newValue) {
       playClickSound();
@@ -17,19 +16,12 @@ export const SoundSettings = memo(function SoundSettings() {
   };
 
   return (
-    <section className={styles.section}>
-      <h3 className={styles.sectionTitle}>Sound</h3>
-      <label className={styles.toggle}>
-        <input
-          type="checkbox"
-          checked={soundEnabled}
-          onChange={handleChange}
-        />
-        <span className={styles.toggleSlider}></span>
-        <span className={styles.toggleLabel}>
-          {soundEnabled ? 'Sound On' : 'Sound Off'}
-        </span>
-      </label>
-    </section>
+    <ToggleSetting
+      title="Sound"
+      checked={soundEnabled}
+      onChange={handleChange}
+      onLabel="Sound On"
+      offLabel="Sound Off"
+    />
   );
 });
