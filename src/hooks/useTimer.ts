@@ -2,11 +2,9 @@ import { useEffect, useRef } from 'react';
 import { useTimerStore } from '../store/timerStore';
 import { useAudio } from './useAudio';
 import { notificationService } from '../application/services';
+import { App } from '@capacitor/app';
+import { Capacitor } from '@capacitor/core';
 
-/**
- * Custom hook for timer functionality
- * Manages timer intervals and completion handling
- */
 export function useTimer() {
   const isRunning = useTimerStore((state) => state.isRunning);
   const timeRemaining = useTimerStore((state) => state.timeRemaining);
@@ -36,25 +34,54 @@ export function useTimer() {
     };
   }, [isRunning, tick]);
 
-  // Sync timer when tab becomes visible (handles browser throttling)
+  // Schedule/cancel native notification when timer starts/stops
   useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === 'visible' && isRunning) {
-        tick(); // Immediately update time when tab becomes visible
-      }
-    };
+    if (isRunning && timeRemaining > 0) {
+      notificationService.scheduleTimerNotification(timeRemaining);
+    } else {
+      notificationService.cancelTimerNotification();
+    }
+  }, [isRunning]);
 
-    document.addEventListener('visibilitychange', handleVisibilityChange);
+  // Sync timer on app resume (native platforms)
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) {
+      // Web fallback: sync on tab visibility change
+      const handleVisibilityChange = () => {
+        if (document.visibilityState === 'visible' && isRunning) {
+          tick();
+        }
+      };
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+      return () => {
+        document.removeEventListener('visibilitychange', handleVisibilityChange);
+      };
+    }
+
+    const listener = App.addListener('appStateChange', ({ isActive }) => {
+      if (isActive) {
+        const state = useTimerStore.getState();
+        if (state.isRunning) {
+          state.tick();
+          if (state.timeRemaining <= 0) {
+            playTimerEndSound();
+            state.completeSession();
+          }
+        }
+      }
+    });
+
     return () => {
-      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      listener.then((l) => l.remove());
     };
-  }, [isRunning, tick]);
+  }, [isRunning, tick, playTimerEndSound]);
 
   // Handle timer completion
   useEffect(() => {
     if (timeRemaining === 0 && isRunning) {
       playTimerEndSound();
       completeSession();
+      notificationService.cancelTimerNotification();
       notificationService.showTimerCompleteNotification();
     }
   }, [timeRemaining, isRunning, completeSession, playTimerEndSound]);

@@ -64,13 +64,18 @@
   background: transparent;
   border: none;
   color: var(--color-text-secondary);
-  font-size: 2rem;
   padding: 0.5rem;
   min-width: auto;
   letter-spacing: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.skip svg {
+  width: 28px;
+  height: 28px;
 }
 
 .skip:hover {
@@ -89,14 +94,21 @@
 
   .button {
     font-size: 1.1rem;
-    padding: var(--space-sm) var(--space-lg);
+    padding: 0.75rem var(--space-lg);
     min-width: 120px;
+    min-height: 48px;
     letter-spacing: 0.15em;
   }
 
   .skip {
-    font-size: 1.6rem;
     padding: 0.25rem;
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  .skip svg {
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -113,7 +125,11 @@
   }
 
   .skip {
-    font-size: 1.4rem;
     padding: 0.25rem;
+  }
+
+  .skip svg {
+    width: 22px;
+    height: 22px;
   }
 }

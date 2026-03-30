@@ -53,7 +53,16 @@ export function TimerControls({ onButtonClick }: TimerControlsProps) {
         onClick={handleSkip}
         aria-label="Skip to next session"
       >
-        ⏭
+        <svg
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          stroke="none"
+        >
+          <path d="M4 5V19L13 12L4 5Z" />
+          <path d="M13 5V19L22 12L13 5Z" />
+        </svg>
       </button>
     </div>
   );

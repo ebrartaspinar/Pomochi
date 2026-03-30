@@ -68,6 +68,9 @@ function App() {
       </header>
 
       <main className={styles.main}>
+        <div className={styles.petMobile}>
+          <Pet />
+        </div>
         <div className={styles.timerCard}>
           <SessionTabs onTabClick={handleButtonClick} />
           <TimerDisplay />
@@ -75,11 +78,10 @@ function App() {
           <ProgressIndicator />
         </div>
         <Tasks />
+        <footer className={styles.footer}>
+          <p>Stay focused, stay cozy</p>
+        </footer>
       </main>
-
-      <footer className={styles.footer}>
-        <p>Stay focused, stay cozy</p>
-      </footer>
 
       <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
 

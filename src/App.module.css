@@ -1,12 +1,10 @@
 .app {
-  min-height: 100vh;
-  min-height: 100dvh; /* Dynamic viewport height for mobile */
+  height: 100%;
   display: flex;
   flex-direction: column;
   transition: background-color var(--transition-normal);
   position: relative;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: hidden;
 }
 
 /* Session-based background colors - transparent to show wallpaper */
@@ -123,7 +121,17 @@
 .settingsButton:hover {
   color: var(--color-accent);
   background-color: var(--color-bg-card);
-  transform: rotate(45deg) scale(1.1);
+}
+
+/* Only rotate on devices with a real hover (mouse) */
+@media (hover: hover) {
+  .settingsButton:hover {
+    transform: rotate(45deg) scale(1.1);
+  }
+}
+
+.settingsButton:active {
+  transform: scale(0.95);
 }
 
 .settingsButton svg {
@@ -141,6 +149,12 @@
   gap: var(--space-md);
   position: relative;
   z-index: 1;
+  overflow-y: auto;
+}
+
+/* Pet shown between header and timer on portrait mobile, hidden on desktop */
+.petMobile {
+  display: none;
 }
 
 .timerCard {
@@ -165,9 +179,9 @@
   font-family: 'Monogram', 'VT323', monospace;
   font-size: 1.5rem;
   letter-spacing: 0.08em;
-  flex-shrink: 0;
   position: relative;
   z-index: 1;
+  text-shadow: 0 1px 3px var(--color-bg-primary), 0 0 8px var(--color-bg-primary);
 }
 
 /* Responsive - smaller screens */
@@ -192,12 +206,35 @@
     padding: var(--space-xs) var(--space-sm);
   }
 
+  .headerCenter {
+    display: none;
+  }
+
+  .petMobile {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+  }
+
   .logo {
-    font-size: 2.2rem;
+    font-size: 1.8rem;
+    text-shadow: 2px 2px 0 var(--color-shadow);
+  }
+
+  .logoImage {
+    width: 36px;
+    height: 36px;
   }
 
   .settingsButton {
     padding: var(--space-xs);
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .settingsButton svg {
@@ -206,8 +243,12 @@
   }
 
   .main {
-    padding: var(--space-xs);
-    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    gap: var(--space-xs);
+    justify-content: flex-start;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .timerCard {
@@ -218,7 +259,7 @@
   }
 
   .footer {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     padding: var(--space-xs);
   }
 }
@@ -231,6 +272,7 @@
 
   .logo {
     font-size: 1.8rem;
+    text-shadow: 2px 2px 0 var(--color-shadow);
   }
 
   .settingsButton {
@@ -245,11 +287,18 @@
   .main {
     gap: var(--space-xs);
     padding: var(--space-xs);
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .timerCard {
     padding: var(--space-xs) var(--space-sm);
     gap: 0.25rem;
+  }
+
+  .petMobile {
+    display: none;
   }
 
   .footer {
