@@ -43,13 +43,21 @@ export function useTimer() {
     }
   }, [isRunning]);
 
-  // Sync timer on app resume (native platforms)
+  // Sync timer on app resume (native + web)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) {
-      // Web fallback: sync on tab visibility change
       const handleVisibilityChange = () => {
-        if (document.visibilityState === 'visible' && isRunning) {
-          tick();
+        if (document.visibilityState === 'visible') {
+          const state = useTimerStore.getState();
+          if (state.isRunning && state.endTime) {
+            const remaining = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+            useTimerStore.setState({ timeRemaining: remaining });
+            if (remaining <= 0) {
+              playTimerEndSound();
+              state.completeSession();
+              notificationService.showTimerCompleteNotification();
+            }
+          }
         }
       };
       document.addEventListener('visibilitychange', handleVisibilityChange);
