@@ -38,26 +38,31 @@ export function useTimer() {
   useEffect(() => {
     if (isRunning && timeRemaining > 0) {
       notificationService.scheduleTimerNotification(timeRemaining);
-    } else {
+    } else if (!isRunning) {
       notificationService.cancelTimerNotification();
     }
   }, [isRunning]);
 
   // Sync timer on app resume (native + web)
   useEffect(() => {
+    const syncTimerOnResume = () => {
+      const state = useTimerStore.getState();
+      if (state.isRunning && state.endTime) {
+        const remaining = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
+        useTimerStore.setState({ timeRemaining: remaining });
+        if (remaining <= 0) {
+          playTimerEndSound();
+          state.completeSession();
+          notificationService.cancelTimerNotification();
+          notificationService.showTimerCompleteNotification();
+        }
+      }
+    };
+
     if (!Capacitor.isNativePlatform()) {
       const handleVisibilityChange = () => {
         if (document.visibilityState === 'visible') {
-          const state = useTimerStore.getState();
-          if (state.isRunning && state.endTime) {
-            const remaining = Math.max(0, Math.ceil((state.endTime - Date.now()) / 1000));
-            useTimerStore.setState({ timeRemaining: remaining });
-            if (remaining <= 0) {
-              playTimerEndSound();
-              state.completeSession();
-              notificationService.showTimerCompleteNotification();
-            }
-          }
+          syncTimerOnResume();
         }
       };
       document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -68,21 +73,14 @@ export function useTimer() {
 
     const listener = App.addListener('appStateChange', ({ isActive }) => {
       if (isActive) {
-        const state = useTimerStore.getState();
-        if (state.isRunning) {
-          state.tick();
-          if (state.timeRemaining <= 0) {
-            playTimerEndSound();
-            state.completeSession();
-          }
-        }
+        syncTimerOnResume();
       }
     });
 
     return () => {
       listener.then((l) => l.remove());
     };
-  }, [isRunning, tick, playTimerEndSound]);
+  }, [isRunning, playTimerEndSound]);
 
   // Handle timer completion
   useEffect(() => {
